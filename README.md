@@ -1,11 +1,11 @@
-
 # Insurance Premium Prediction Project
 
 An end-to-end Machine Learning project that predicts personal health insurance charges based on individual health characteristics and lifestyle habits. This repository contains the complete workflow—from exploratory data analysis (EDA) and feature engineering to model training, evaluation, and an interactive web application.
 
-Project Composition
+## Project Composition
 
 Insurance-Project/
+
 ```
 ├── app/          # Streamlit web application code and pre-trained model
 ├── data/         # Original dataset and preprocessed/cleaned datasets
@@ -14,19 +14,18 @@ Insurance-Project/
 └── README.md     # Project overview and documentation
 ```
 
-## Problem Definition 
+## Problem Definition
+
 ## Dataset Features
 
 Understanding what drives healthcare costs helps in risk assessment and pricing transparency. This project analyzes a dataset containing the following features:
 
-* Age: Age of the primary insured individual.
-* BMI: Body mass index, providing a metric for body fat based on height and weight.
-* Children: Number of children/dependents covered by the insurance plan.
-* Region: The beneficiary's residential area.
-* *Smoker: Smoking status (whether the user smokes or not).
-* Charges: Individual medical costs billed by health insurance (Target Variable).
-
-
+- Age: Age of the primary insured individual.
+- BMI: Body mass index, providing a metric for body fat based on height and weight.
+- Children: Number of children/dependents covered by the insurance plan.
+- Region: The beneficiary's residential area.
+- \*Smoker: Smoking status (whether the user smokes or not).
+- Charges: Individual medical costs billed by health insurance (Target Variable).
 
 ## Exploratory Data Analysis & Insights
 
@@ -34,8 +33,8 @@ Understanding what drives healthcare costs helps in risk assessment and pricing 
 
 Initial data exploration using histograms revealed atypical values (outliers) that fall outside standard norms. Further analysis demonstrated that lifestyle factors introduce distinct trends:
 
-* Smoking Impact: Creating a box-and-whisker plot incorporating smoking status revealed that smoking is the single most influential factors driving up health insurance costs.
-* BMI and Smoking Interaction: Individuals who smoke and have a high BMI face significantly steeper insurance charges due to increased health risks. Overall, BMI maintains a linear relationship with predicted insurance costs—as one increases, the other rises proportionally.
+- Smoking Impact: Creating a box-and-whisker plot incorporating smoking status revealed that smoking is the single most influential factors driving up health insurance costs.
+- BMI and Smoking Interaction: Individuals who smoke and have a high BMI face significantly steeper insurance charges due to increased health risks. Overall, BMI maintains a linear relationship with predicted insurance costs—as one increases, the other rises proportionally.
 
 ### 2. Discovering Hidden Clusters
 
@@ -48,18 +47,14 @@ When comparing age against insurance costs alongside smoking habits, the data na
 
 Key Takeaway: These four clusters can be simplified into two primary risk tiers: less severe conditions versus severe medical conditions. Recognizing this hidden pattern inspired the creation of a new engineered feature to classify users by overall health severity.
 
-
-
 ## Methodology & Feature Engineering
 
 ### Handling Outliers & Creating New Features
 
 Feature engineering—handling missing values, addressing outliers, and creating impactful variables—is critical to model performance.
 
- Segmented Treatment: The dataset was split into smokers and non-smokers to apply tailored preprocessing strategies to each group.
- Central Limit Theorem: Confidence intervals were established using the Central Limit Theorem to group insurance costs. This allowed us to engineer a new health severity feature (dividing users into moderate vs. severe medical cases), effectively explaining the outliers found during exploration.
-
-
+Segmented Treatment: The dataset was split into smokers and non-smokers to apply tailored preprocessing strategies to each group.
+Central Limit Theorem: Confidence intervals were established using the Central Limit Theorem to group insurance costs. This allowed us to engineer a new health severity feature (dividing users into moderate vs. severe medical cases), effectively explaining the outliers found during exploration.
 
 ## Machine Learning Models & Interpretation
 
@@ -69,35 +64,29 @@ We built and compared 3 regression algorithms:
 
 ### 1. Multiple Linear Regression
 
-
-
 Simple linear regression finds the best straight line fitting a dataset using the formula:
 
 $y$ = mx + $b$
 
-* $y$: The target variable to predict (Charges)
-* $x$: The predictor variable
-* $m$: The weight or coefficient
-* $b$: The intercept
-
-
+- $y$: The target variable to predict (Charges)
+- $x$: The predictor variable
+- $m$: The weight or coefficient
+- $b$: The intercept
 
 Because this problem involves two or more predictor variables, we used Multiple Linear Regression to find the best-fitting hyperplane.
 
- Pros: Easy to interpret and explain.
- Cons: Requires feature scaling so variables on different numeric ranges can be compared fairly.
+Pros: Easy to interpret and explain.
+Cons: Requires feature scaling so variables on different numeric ranges can be compared fairly.
 
 ### 2. Ensemble Algorithms (Gradient Boosting & XGBoost)
-
-
 
 Gradient Boosting and XGBoost build strong predictive models by combining many weaker models (typically decision trees) sequentially. Each new tree corrects errors made by previous ones. A key advantage of XGBoost is GPU support, enabling significantly faster training times.
 
 Hyperparameters Evaluated:
 
- `max_depth`: Maximum depth of each decision tree (tested at `2` and `3`).
- `n_estimators`: Total number of decision trees (tested from `100` to `1000`).
- `learning_rate`: Step size controlling how much each tree contributes to error correction (set to `0.01`).
+`max_depth`: Maximum depth of each decision tree (tested at `2` and `3`).
+`n_estimators`: Total number of decision trees (tested from `100` to `1000`).
+`learning_rate`: Step size controlling how much each tree contributes to error correction (set to `0.01`).
 
 ---
 
@@ -105,14 +94,11 @@ Hyperparameters Evaluated:
 
 ### Balancing Underfitting and Overfitting
 
-
-
- Underfitting: The model is too simple to capture underlying patterns, performing poorly on both training and validation data.
- Perfect Fit: The model generalizes well, delivering strong accuracy on both seen and unseen data.
- Overfitting: The model memorizes training data (including noise and outliers) too closely and fails to generalize to new data.
+Underfitting: The model is too simple to capture underlying patterns, performing poorly on both training and validation data.
+Perfect Fit: The model generalizes well, delivering strong accuracy on both seen and unseen data.
+Overfitting: The model memorizes training data (including noise and outliers) too closely and fails to generalize to new data.
 
 ### Analyzing the Number of Estimators
-
 
 To prevent overfitting and unnecessary computation, we tracked Mean Squared Error (MSE)—the average squared difference between predicted and actual values—to pinpoint the optimal number of trees where validation error stabilizes.
 
@@ -156,13 +142,16 @@ To run the Streamlit web application locally:
 ```bash
    git clone <repository-url>
    cd Insurence-Proyect
-   ```
+```
+
 Install dependencies:
+
 ```bash
    pip install -r requirements.txt
-   ```
+```
+
 Launch the application:
+
 ```bash
    streamlit run app/main.py
-   ```
-   
+```
