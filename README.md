@@ -20,12 +20,12 @@ Insurance-Project/
 
 Understanding what drives healthcare costs helps in risk assessment and pricing transparency. This project analyzes a dataset containing the following features:
 
-- Age: Age of the primary insured individual.
-- BMI: Body mass index, providing a metric for body fat based on height and weight.
-- Children: Number of children/dependents covered by the insurance plan.
-- Region: The beneficiary's residential area.
-- \*Smoker: Smoking status (whether the user smokes or not).
-- Charges: Individual medical costs billed by health insurance (Target Variable).
+- Age:- Age of the primary insured individual.
+- BMI:- Body mass index, providing a metric for body fat based on height and weight.
+- Children:- Number of children/dependents covered by the insurance plan.
+- Region:- The beneficiary's residential area.
+- Smoker:- Smoking status (whether the user smokes or not).
+- Charges:- Individual medical costs billed by health insurance (Target Variable).
 
 ## Exploratory Data Analysis & Insights
 
